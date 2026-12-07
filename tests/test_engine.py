@@ -82,6 +82,50 @@ class TestAppStoreUnit(unittest.TestCase):
         self.assertEqual(rep["latestVersionDeltaVsPrev"], -4.0)
         self.assertEqual(rep["topOverallComplaints"][0]["category"], "crash_bug")
 
+    def test_only_new_truncation_saves_only_pushed_ids(self):
+        import asyncio
+        import logging
+        from unittest.mock import patch
+        from src.main import _run_core
+
+        fake_reviews = [
+            {"reviewId": "r1", "rating": 1},
+            {"reviewId": "r3", "rating": 1},
+            {"reviewId": "r4", "rating": 1},
+        ]
+        # r2 was a 5-star review filtered out between r1 and r3
+        fake_fetched_ids = ["r1", "r2", "r3", "r4"]
+        saved_state: dict[str, list[str]] = {}
+
+        async def fake_emit(chunk, event_name):
+            # Simulate budget cap allowing only 2 of 3 matching reviews (r1, r3)
+            return 2, True
+
+        async def noop_start():
+            return True
+
+        async def load_seen(key):
+            return []
+
+        async def save_seen(key, ids):
+            saved_state[key] = ids
+
+        with patch("src.main.fetch_reviews", return_value=(fake_reviews, fake_fetched_ids)):
+            summary = asyncio.run(
+                _run_core(
+                    {"mode": "reviews", "apps": ["123"], "countries": ["us"], "onlyNew": True},
+                    fake_emit,
+                    noop_start,
+                    load_seen,
+                    save_seen,
+                    logging.getLogger("test"),
+                )
+            )
+        self.assertEqual(summary["emitted"], 2)
+        self.assertTrue(summary["limitReached"])
+        self.assertEqual(saved_state["seen_123_us"], ["r1", "r2", "r3"])
+        self.assertNotIn("r4", saved_state["seen_123_us"])
+
 
 @unittest.skipUnless(os.environ.get("RUN_LIVE_TESTS") == "1", "Set RUN_LIVE_TESTS=1 to hit Apple APIs")
 class TestAppStoreLive(unittest.TestCase):

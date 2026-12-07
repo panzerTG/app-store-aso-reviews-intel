@@ -124,12 +124,27 @@ async def _run_core(
                         include_sentiment=include_sentiment,
                         max_items=max_items - emitted,
                     )
+                    emitted_before = emitted
                     if reviews:
                         await push_items(reviews, "review")
+                    actual_pushed = emitted - emitted_before
                     if only_new and fetched_ids:
-                        merged = list(dict.fromkeys(fetched_ids + prev_seen))[:MAX_STORED_SEEN_IDS]
-                        await save_seen(state_key, merged)
-                    logger.info("Fetched %d review(s) for app=%s country=%s", len(reviews), app_id, cc)
+                        if limit_reached or actual_pushed < len(reviews):
+                            if actual_pushed > 0:
+                                last_id = reviews[actual_pushed - 1]["reviewId"]
+                                try:
+                                    cut = fetched_ids.index(last_id) + 1
+                                    ids_to_save = fetched_ids[:cut]
+                                except ValueError:
+                                    ids_to_save = [r["reviewId"] for r in reviews[:actual_pushed]]
+                            else:
+                                ids_to_save = []
+                        else:
+                            ids_to_save = fetched_ids
+                        if ids_to_save:
+                            merged = list(dict.fromkeys(ids_to_save + prev_seen))[:MAX_STORED_SEEN_IDS]
+                            await save_seen(state_key, merged)
+                    logger.info("Fetched %d review(s) (pushed %d) for app=%s country=%s", len(reviews), actual_pushed, app_id, cc)
                 except (AppleStoreError, ValueError) as exc:
                     logger.warning("reviews failed (app=%s, country=%s): %s", raw_app, cc, exc)
                     errors.append({"app": raw_app, "country": cc, "error": str(exc)})
@@ -274,13 +289,23 @@ async def _run_apify() -> None:
         async def emit(chunk: list[dict[str, Any]], event_name: str) -> tuple[int, bool]:
             try:
                 res = await Actor.charge(event_name=event_name, count=len(chunk))
-                hit_limit = bool(getattr(res, "event_charge_limit_reached", False))
-                charged = getattr(res, "charged_count", None)
-                if hit_limit and isinstance(charged, int) and 0 <= charged < len(chunk):
-                    chunk = chunk[:charged]
             except Exception as exc:
-                Actor.log.debug("Charge '%s' skipped (non-PPE/local): %s", event_name, exc)
-                hit_limit = False
+                if Actor.is_at_home():
+                    Actor.log.error("Charging failed for event '%s' (%d items): %s", event_name, len(chunk), exc)
+                    raise RuntimeError(f"Billing charge failed for event '{event_name}': {exc}") from exc
+                Actor.log.debug("Charge '%s' skipped in local mode: %s", event_name, exc)
+                if chunk:
+                    await Actor.push_data(chunk)
+                return len(chunk), False
+
+            hit_limit = bool(getattr(res, "event_charge_limit_reached", False))
+            charged = getattr(res, "charged_count", None)
+            if isinstance(charged, int):
+                if hit_limit and 0 <= charged < len(chunk):
+                    chunk = chunk[:charged]
+                elif 0 < charged < len(chunk):
+                    chunk = chunk[:charged]
+                    hit_limit = True
 
             if chunk:
                 await Actor.push_data(chunk)

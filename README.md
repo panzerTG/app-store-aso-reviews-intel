@@ -13,6 +13,26 @@ All-in-one, proxy-free Apple App Store intelligence Actor & **MCP tool** powered
 | **`charts`** | Official Apple `top-free` and `top-paid` rankings (1–100), optionally enriched with rating, review count, version, and price | Market intelligence & trend tracking |
 | **`search`** | Flat keyword search listings with rank and full app metadata | Bulk app discovery |
 
+## Sample Output: Before vs. After Release Regression (`version_sentiment`)
+
+Catch broken iOS releases right after shipping without reading hundreds of raw reviews:
+
+```json
+{
+  "appId": "1232780281",
+  "country": "us",
+  "reviewsAnalyzed": 200,
+  "latestVersion": "2.5.0",
+  "latestVersionAvgRating": 2.41,
+  "latestVersionDeltaVsPrev": -1.89,
+  "regressionAlert": true,
+  "topOverallComplaints": [
+    { "category": "crash_bug", "count": 47 },
+    { "category": "sync_data", "count": 21 }
+  ]
+}
+```
+
 ## Transparent Pay-Per-Event Pricing
 
 No browser overhead. No residential proxies needed.
