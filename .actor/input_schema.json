@@ -161,6 +161,7 @@
         "sortReviews": {
             "title": "Review Sort Order",
             "type": "string",
+            "description": "Sort order for Apple App Store RSS customer reviews.",
             "enum": [
                 "mostRecent",
                 "mostHelpful"
