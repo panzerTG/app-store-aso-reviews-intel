@@ -104,7 +104,9 @@ Connect directly via Apify's hosted MCP endpoint:
 
 ## Companion Offline Tool
 
-Need a zero-upload local HTML report to compare before/after release CSV or JSON exports side-by-side (with two-proportion z-test significance and complaint spikes)? See our creator page: https://afdian.com/a/panzertg
+Need a zero-upload local HTML workbench to compare before/after release CSV or JSON exports side-by-side (with two-proportion z-test significance, complaint delta matrix, emerging 1–2★ keywords & Markdown/PDF export)?
+- **English standalone edition (instant download)**: https://ko-fi.com/s/3053f1bca2
+- **中文创作者主页（爱发电）**: https://afdian.com/a/panzertg
 
 ## Run Locally (Zero External Dependencies)
 
