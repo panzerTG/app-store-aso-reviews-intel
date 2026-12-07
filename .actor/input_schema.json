@@ -1,0 +1,181 @@
+{
+    "title": "App Store ASO, Reviews & Version Sentiment Input",
+    "type": "object",
+    "schemaVersion": 1,
+    "properties": {
+        "mode": {
+            "title": "Operation Mode",
+            "type": "string",
+            "description": "Choose which intelligence workflow to run.",
+            "enum": [
+                "reviews",
+                "version_sentiment",
+                "app_details",
+                "aso_keyword",
+                "charts",
+                "search"
+            ],
+            "enumTitles": [
+                "Customer Reviews (with Sentiment & Delta)",
+                "Version-over-Version Sentiment Report (MCP-friendly)",
+                "App Details & Release Notes Lookup",
+                "ASO Keyword Intel (Hints, Rank, Difficulty & Opportunity)",
+                "Official Top Charts (Free / Paid)",
+                "Keyword App Search"
+            ],
+            "default": "reviews",
+            "editor": "select"
+        },
+        "apps": {
+            "title": "App IDs, URLs, or Bundle IDs",
+            "type": "array",
+            "description": "Accepts Apple numeric IDs (e.g. '1232780281'), App Store URLs ('https://apps.apple.com/us/app/id1232780281'), or bundle IDs ('notion.id'). Used in reviews, version_sentiment, app_details, and as tracked apps in aso_keyword.",
+            "editor": "stringList",
+            "prefill": [
+                "1232780281"
+            ]
+        },
+        "keywords": {
+            "title": "Keywords",
+            "type": "array",
+            "description": "Search keywords used in 'aso_keyword' and 'search' modes.",
+            "editor": "stringList",
+            "prefill": [
+                "ai notes"
+            ]
+        },
+        "countries": {
+            "title": "Country Storefronts (ISO-2)",
+            "type": "array",
+            "description": "Two-letter Apple storefront codes (e.g. us, gb, jp, de, cn, kr, fr, ca, au).",
+            "editor": "stringList",
+            "default": [
+                "us"
+            ],
+            "prefill": [
+                "us"
+            ]
+        },
+        "maxPages": {
+            "title": "Max Review Pages per App/Country",
+            "type": "integer",
+            "description": "Each Apple RSS review page returns up to 50 reviews (max 10 pages = 500 reviews per country).",
+            "default": 2,
+            "minimum": 1,
+            "maximum": 10
+        },
+        "maxItems": {
+            "title": "Max Output Items",
+            "type": "integer",
+            "description": "Hard cap on total output items pushed to the dataset (useful for cost control).",
+            "default": 200,
+            "minimum": 1,
+            "maximum": 5000
+        },
+        "minRating": {
+            "title": "Minimum Star Rating",
+            "type": "integer",
+            "description": "Filter reviews with rating >= minRating (1-5).",
+            "default": 1,
+            "minimum": 1,
+            "maximum": 5
+        },
+        "maxRating": {
+            "title": "Maximum Star Rating",
+            "type": "integer",
+            "description": "Filter reviews with rating <= maxRating (1-5).",
+            "default": 5,
+            "minimum": 1,
+            "maximum": 5
+        },
+        "versionFilter": {
+            "title": "Filter by App Version",
+            "type": "string",
+            "description": "Optional exact version string or prefix (e.g. '1.7.') to keep only matching reviews.",
+            "editor": "textfield"
+        },
+        "reviewKeyword": {
+            "title": "Filter Reviews by Keyword",
+            "type": "string",
+            "description": "Optional case-insensitive substring to filter review titles and bodies.",
+            "editor": "textfield"
+        },
+        "sinceDate": {
+            "title": "Only Reviews Since (ISO Date)",
+            "type": "string",
+            "description": "Optional ISO date/timestamp (e.g. '2026-12-01'). Older reviews are skipped.",
+            "editor": "textfield"
+        },
+        "onlyNew": {
+            "title": "Only New Reviews (Delta Mode)",
+            "type": "boolean",
+            "description": "Remember previously seen review IDs per (app, country) in an Apify named Key-Value Store and output only brand-new reviews. Ideal for scheduled Slack/n8n/Make alerts.",
+            "default": false
+        },
+        "stateStoreName": {
+            "title": "Delta State Store Name",
+            "type": "string",
+            "description": "Named Key-Value Store used when onlyNew=true.",
+            "default": "app-store-aso-delta-state",
+            "editor": "textfield"
+        },
+        "chartType": {
+            "title": "Chart Type",
+            "type": "string",
+            "description": "Used in 'charts' mode.",
+            "enum": [
+                "top-free",
+                "top-paid"
+            ],
+            "default": "top-free",
+            "editor": "select"
+        },
+        "chartLimit": {
+            "title": "Chart Limit",
+            "type": "integer",
+            "description": "Number of apps to fetch from the Apple top chart (1-100).",
+            "default": 25,
+            "minimum": 1,
+            "maximum": 100
+        },
+        "enrichCharts": {
+            "title": "Enrich Chart Items with Rating & Price",
+            "type": "boolean",
+            "description": "Batch-lookup rating, review count, version, and price for ranked chart apps.",
+            "default": true
+        },
+        "searchLimit": {
+            "title": "Search / Rank Depth",
+            "type": "integer",
+            "description": "How many ranked apps to scan per keyword (1-200) in 'aso_keyword' or 'search' mode.",
+            "default": 50,
+            "minimum": 1,
+            "maximum": 200
+        },
+        "includeHints": {
+            "title": "Include Apple Autocomplete Hints",
+            "type": "boolean",
+            "description": "Fetch official Apple App Store search autocomplete suggestions in 'aso_keyword' mode.",
+            "default": true
+        },
+        "sortReviews": {
+            "title": "Review Sort Order",
+            "type": "string",
+            "enum": [
+                "mostRecent",
+                "mostHelpful"
+            ],
+            "default": "mostRecent",
+            "editor": "select"
+        },
+        "includeSentiment": {
+            "title": "Attach Sentiment & Issue Tags",
+            "type": "boolean",
+            "description": "Compute zero-latency sentiment score and complaint categories on every review.",
+            "default": true
+        }
+    },
+    "required": [
+        "mode"
+    ]
+}

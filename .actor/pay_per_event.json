@@ -1,0 +1,37 @@
+{
+    "actor-start": {
+        "eventTitle": "Actor run started",
+        "eventDescription": "Base fee charged once per run.",
+        "eventPriceUsd": 0.001
+    },
+    "app-details": {
+        "eventTitle": "App metadata lookup",
+        "eventDescription": "Charged per app profile fetched from the Apple App Store Lookup API.",
+        "eventPriceUsd": 0.0005
+    },
+    "review": {
+        "eventTitle": "App Store review",
+        "eventDescription": "Charged per customer review returned ($0.15 per 1,000 reviews).",
+        "eventPriceUsd": 0.00015
+    },
+    "chart-item": {
+        "eventTitle": "Top chart entry",
+        "eventDescription": "Charged per ranked app returned from official Apple top-free or top-paid charts.",
+        "eventPriceUsd": 0.0002
+    },
+    "search-item": {
+        "eventTitle": "Search result item",
+        "eventDescription": "Charged per app returned in keyword search mode.",
+        "eventPriceUsd": 0.0002
+    },
+    "aso-keyword-report": {
+        "eventTitle": "ASO keyword intelligence report",
+        "eventDescription": "Charged per (keyword, country) ASO report including autocomplete hints, rank tracking, difficulty, popularity proxy, and opportunity score.",
+        "eventPriceUsd": 0.005
+    },
+    "version-sentiment-report": {
+        "eventTitle": "Version sentiment delta report",
+        "eventDescription": "Charged per (app, country) version-over-version sentiment and complaint-cluster report.",
+        "eventPriceUsd": 0.002
+    }
+}

@@ -1,0 +1,21 @@
+{
+    "actorSpecification": 1,
+    "name": "app-store-aso-reviews-intel",
+    "title": "App Store ASO, Reviews & Version Sentiment Intelligence",
+    "description": "All-in-one Apple App Store intelligence API & MCP tool: fetch multi-country reviews with only-new delta mode, track version-over-version sentiment regressions, inspect app metadata & top charts, and score ASO keyword rank, autocomplete hints, difficulty, and opportunity.",
+    "version": "1.0",
+    "buildTag": "latest",
+    "meta": {
+        "templateId": "python-empty"
+    },
+    "input": "./input_schema.json",
+    "dockerfile": "../Dockerfile",
+    "minMemoryMbytes": 128,
+    "maxMemoryMbytes": 512,
+    "categories": [
+        "DEVELOPER_TOOLS",
+        "SEO_TOOLS",
+        "AI",
+        "MARKETING"
+    ]
+}
