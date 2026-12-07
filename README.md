@@ -102,6 +102,10 @@ Connect directly via Apify's hosted MCP endpoint:
 }
 ```
 
+## Companion Offline Tool
+
+Need a zero-upload local HTML report to compare before/after release CSV or JSON exports side-by-side (with two-proportion z-test significance and complaint spikes)? See our creator page: https://afdian.com/a/panzertg
+
 ## Run Locally (Zero External Dependencies)
 
 ```bash
