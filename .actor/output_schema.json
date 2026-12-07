@@ -1,0 +1,20 @@
+{
+    "actorOutputSchemaVersion": 1,
+    "title": "App Store ASO, Reviews & Sentiment Output",
+    "description": "Structured dataset items (reviews, ASO reports, version sentiment reports, app metadata, charts, or search items) plus the run summary record.",
+    "type": "object",
+    "properties": {
+        "results": {
+            "type": "string",
+            "title": "Dataset Items (JSON)",
+            "description": "All items pushed to the default dataset for the selected mode.",
+            "template": "{{links.apiDefaultDatasetUrl}}/items"
+        },
+        "summary": {
+            "type": "string",
+            "title": "Run Summary",
+            "description": "JSON summary with mode, countries, emitted item count, spending limit flag, and any per-request errors.",
+            "template": "{{links.apiDefaultKeyValueStoreUrl}}/records/SUMMARY"
+        }
+    }
+}

@@ -19,7 +19,7 @@ No browser overhead. No residential proxies needed.
 
 | Event | Price (USD) | Notes |
 | :--- | :--- | :--- |
-| `actor-start` | `$0.001` | Once per run |
+| `apify-actor-start` | `$0.00005` | Official start event (per 128 MB unit) |
 | `review` | `$0.00015` | `$0.15` per 1,000 reviews (includes sentiment & complaint tags) |
 | `app-details` | `$0.0005` | Per app profile fetched |
 | `chart-item` | `$0.0002` | Per ranked app on top charts |
