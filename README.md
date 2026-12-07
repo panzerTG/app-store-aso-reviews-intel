@@ -69,14 +69,14 @@ Respects `maxTotalChargeUsd` budget limits automatically.
 
 ## Use as an MCP Server Tool (Claude, Cursor, Windsurf, n8n)
 
-Connect directly via Apify's hosted MCP endpoint (replace `<YOUR_USERNAME>` after publishing):
+Connect directly via Apify's hosted MCP endpoint:
 
 ```json
 {
   "mcpServers": {
     "apify": {
       "type": "http",
-      "url": "https://mcp.apify.com/?tools=<YOUR_USERNAME>~app-store-aso-reviews-intel"
+      "url": "https://mcp.apify.com/?tools=panzertg~app-store-aso-reviews-intel"
     }
   }
 }
