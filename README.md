@@ -2,6 +2,8 @@
 
 All-in-one, proxy-free Apple App Store intelligence Actor & **MCP tool** powered exclusively by official public Apple iTunes / App Store endpoints. Built with pure Python 3.12 stdlib for sub-second startup and tiny 128 MB RAM footprint.
 
+- **Run hosted on Apify Store (Pay-Per-Event)**: https://apify.com/panzertg/app-store-aso-reviews-intel
+
 ## What You Can Do (6 Modes in 1 Actor)
 
 | Mode | Output | Best For |
@@ -105,8 +107,8 @@ Connect directly via Apify's hosted MCP endpoint:
 ## Companion Offline Tool
 
 Need a zero-upload local HTML workbench to compare before/after release CSV or JSON exports side-by-side (with two-proportion z-test significance, complaint delta matrix, emerging 1–2★ keywords & Markdown/PDF export)?
-- **English standalone edition (instant download)**: https://ko-fi.com/s/3053f1bca2
-- **中文创作者主页（爱发电）**: https://afdian.com/a/panzertg
+- **English standalone edition (Ko-fi, instant download)**: https://ko-fi.com/s/3053f1bca2
+- **中文离线买断版（爱发电，支付后自动发货）**: https://afdian.com/item/75d828c2f1f511f19c5c52540083324c
 
 ## Run Locally (Zero External Dependencies)
 
